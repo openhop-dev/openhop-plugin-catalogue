@@ -76,10 +76,10 @@
         "grafana",
         "metrics"
       ],
-      "version": "0.2.1",
-      "source_revision": "5bad63525fb5365cf16b263faec67b35c2d0827e",
-      "wheel_url": "https://github.com/rkoberholtz/openhop-influxdb-plugin/releases/download/v0.2.1/openhop_influxdb_plugin-0.2.1-py3-none-any.whl",
-      "sha256": "ee490187a69648fa4f75ab18cdd6f55140456e1cc2642d8e592caf5992acd0e6"
+      "version": "0.2.2",
+      "source_revision": "9e64443fab453fb52ee9d355f6bd6c37b10fd957",
+      "wheel_url": "https://github.com/rkoberholtz/openhop-influxdb-plugin/releases/download/v0.2.2/openhop_influxdb_plugin-0.2.2-py3-none-any.whl",
+      "sha256": "7f7873ec1476aab520595d8cfd7bf302fabb6f8988dbf51490eb061a8a6e8b5f"
     }
   ]
 }
