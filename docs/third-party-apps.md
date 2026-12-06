@@ -9,6 +9,8 @@ The openHop plugin catalogue is a curated directory of reviewed plugin releases.
 Start with [Build a Repeater plugin wheel](plugin-wheel-development.md) for the
 source-grounded manifest/runtime contract, a minimal Python packaging example,
 and a parser check that needs no running Repeater or hardware.
+The shared [plugin testing guide](plugin-testing.md) also provides the maintainer
+acceptance checklist and runnable, app-specific regression profiles.
 
 You do not need a catalogue listing, an approval, or a PR to develop and test your app:
 
