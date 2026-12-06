@@ -24,15 +24,15 @@
     {
       "id": "waev.outpost",
       "name": "waev:outpost",
-      "description": "waev:outpost, the openHop Repeater console, served by the repeater as an application UI plugin.",
+      "description": "waev:outpost, the openHop Repeater console, served by the repeater as an application UI plugin. Its Black Box process can keep a read-only HTTP door for guests on a port the owner chooses (8010 unless changed); it is off until the owner turns it on.",
       "repository": "Treehouse-00/waev-outpost-plugin",
       "category": "webui",
       "logo": "https://bucket.openhop.dev/repository-open-graph-template-outpost.jpg",
       "distribution": "waev-outpost-plugin",
-      "source_revision": "a22db7eb052f36a11b5a4ca590e2b0efd73c78ed",
-      "version": "0.9.409",
-      "wheel_url": "https://github.com/Treehouse-00/waev-outpost-plugin/releases/download/v0.9.409/waev_outpost_plugin-0.9.409-py3-none-any.whl",
-      "sha256": "87694609377b0d7448ba71016962d2f97ace95535b8e853d72603d4bc082ae8e",
+      "source_revision": "49f39094b2cba6d063134ac6a5a9b20db18967da",
+      "version": "0.9.423",
+      "wheel_url": "https://github.com/Treehouse-00/waev-outpost-plugin/releases/download/v0.9.423/waev_outpost_plugin-0.9.423-py3-none-any.whl",
+      "sha256": "e7640d65d6b529b54d287aceb69f9ed07845a4aa287b2274d490e2b21953bda4",
       "min_repeater_version": "0.3.0",
       "homepage": "https://github.com/Treehouse-00/waev-outpost-plugin",
       "tags": [
@@ -49,17 +49,57 @@
       "distribution": "openhop-prometheus-plugin",
       "category": "integration",
       "logo": "https://raw.githubusercontent.com/openhop-dev/openhop-prometheus-plugin/b8780fa9fac31e8a6d773f7858442bfdf59db7d5/ui/assets/prometheus-logo.svg",
-      "min_repeater_version": "0.3.0",
+      "min_repeater_version": "1.1.2",
       "homepage": "https://github.com/openhop-dev/openhop-prometheus-plugin",
       "tags": [
         "prometheus",
         "metrics",
         "monitoring"
       ],
-      "version": "1.0.0",
-      "sha256": "61463db2a5b11f8b3baa04cda11ab34d60fde90dc9c6e8e590ff64bb649505be",
-      "source_revision": "b8780fa9fac31e8a6d773f7858442bfdf59db7d5",
-      "wheel_url": "https://github.com/openhop-dev/openhop-prometheus-plugin/releases/download/v1.0.0/openhop_prometheus_plugin-1.0.0-py3-none-any.whl"
+      "version": "1.1.0",
+      "sha256": "75d29d7002f404a898b9ad5a1581e633aaa9bac628605b36ad3b50e158d0ca43",
+      "source_revision": "eb8a54a064827128887cf63ea7662311fdc90d21",
+      "wheel_url": "https://github.com/openhop-dev/openhop-prometheus-plugin/releases/download/v1.1.0/openhop_prometheus_plugin-1.1.0-py3-none-any.whl"
+    },
+    {
+      "id": "waev.companion",
+      "name": "Waev",
+      "description": "The Waev web companion: companion chat and settings in the browser, served by the shared Waev engine on this node, and push for the Waev apps (off by default).",
+      "repository": "Treehouse-00/waev-companion",
+      "category": "webui",
+      "logo": "https://raw.githubusercontent.com/Treehouse-00/waev-companion/8097a31ec3d85ff543fc899caca2618e654d164f/docs/images/waev-companion-card.jpg",
+      "distribution": "waev-companion",
+      "source_revision": "d1baedce80fb3194ba1c124a1f30b7b925def5e2",
+      "version": "1.0.13073",
+      "wheel_url": "https://github.com/Treehouse-00/waev-companion/releases/download/v1.0.13073/waev_companion-1.0.13073-py3-none-any.whl",
+      "sha256": "4a45048458258c3c9497b2cbc7d3428e821bdfbd0a1e088b97f02e4e4bfe73bf",
+      "min_repeater_version": "1.1.2",
+      "homepage": "https://github.com/Treehouse-00/waev-companion",
+      "tags": [
+        "webui",
+        "chat",
+        "companion"
+      ]
+    },
+    {
+      "id": "porchlight",
+      "name": "Porchlight",
+      "description": "Shows every channel the repeater hears, and answers newcomers in #porchlight with the channels active nearby.",
+      "repository": "mutiny19/porchlight-openhop-plugin",
+      "category": "integration",
+      "logo": "https://raw.githubusercontent.com/mutiny19/porchlight-openhop-plugin/682f85799a7e626a52ddbb251de379c233ff1096/plugin/ui/logo.svg",
+      "distribution": "porchlight-openhop-plugin",
+      "source_revision": "682f85799a7e626a52ddbb251de379c233ff1096",
+      "version": "0.11.3",
+      "wheel_url": "https://github.com/mutiny19/porchlight-openhop-plugin/releases/download/v0.11.3/porchlight_openhop_plugin-0.11.3-py3-none-any.whl",
+      "sha256": "1446a184eaf4173dc84a5a84e02060873d52e8fae94dddf02770c09d89056db8",
+      "min_repeater_version": "1.1.4",
+      "homepage": "https://github.com/mutiny19/porchlight-openhop-plugin",
+      "tags": [
+        "meshcore",
+        "channels",
+        "community"
+      ]
     },
     {
       "id": "rickelobe.influxdb",
