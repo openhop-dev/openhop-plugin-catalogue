@@ -4,11 +4,15 @@ The openHop plugin catalogue is a curated directory of reviewed plugin releases.
 
 **A pull request (PR) is required to add an app to the catalogue. The openHop team must review the app before approving it for inclusion.**
 
+**The automatic publishing bot is reserved for official plugins developed and maintained by the openHop team. All third-party plugins require manual maintainer review, approval, and merging—both for their initial listing and for every release update.**
+
 ## Test your app first — no catalogue PR required
 
 Start with [Build a Repeater plugin wheel](plugin-wheel-development.md) for the
 source-grounded manifest/runtime contract, a minimal Python packaging example,
 and a parser check that needs no running Repeater or hardware.
+The shared [plugin testing guide](plugin-testing.md) also provides the maintainer
+acceptance checklist and runnable, app-specific regression profiles.
 
 You do not need a catalogue listing, an approval, or a PR to develop and test your app:
 
@@ -53,16 +57,16 @@ Include in the PR description:
 
 The openHop team reviews the app, not just the catalogue JSON. Supply enough source, documentation, and test evidence for the team to assess its behavior, compatibility, packaging, dependencies, and security implications. Reviewers may request changes or additional testing before approval.
 
-Automated validation is required, but a green check is not a substitute for team review. Submitting a PR does not guarantee acceptance. Initial catalogue additions follow the human-reviewed approval path.
+Automated validation is required, but a green check is not a substitute for team review. Submitting a PR does not guarantee acceptance. All third-party catalogue additions and updates require manual approval and manual merging by an openHop maintainer; the bot does not approve or merge them.
 
 After approval and merge, the catalogue's publishing service distributes the updated metadata. Users can then discover the approved release through the catalogue and download its wheel from your GitHub Release. Your existing local test installation does not need a catalogue listing to keep working.
 
 ## Updating an approved app
 
-Catalogue updates also go through PRs. By default, publish the new release, verify its public wheel, and submit a focused PR updating your app's release metadata for review.
+Third-party catalogue updates follow the same manual process. Publish the new release, verify its public wheel, and submit a focused PR updating your app's release metadata. An openHop maintainer reviews, approves, and manually merges the update after the required checks pass.
 
-Catalogue inclusion and automatic publishing are separate decisions. An approved listing does **not** automatically grant a third-party repository permission to publish unattended updates.
+Approval of an earlier release does **not** grant a third-party plugin permission to publish unattended updates or use automatic merging. Every third-party release update needs its own manual approval and merge.
 
-The openHop team may separately authorize automatic release updates by configuring a trusted publisher and a catalogue-owned registration. In that arrangement, release automation creates the PR, and the catalogue verifies the registered app, release, checksum, and permitted changes before automatically merging it. The producer cannot approve itself, change its own publishing policy, or bypass required checks. Branding, compatibility, policy changes, and initial registrations remain subject to the appropriate human-reviewed path.
+For eligible **official openHop plugins only**, the team configures a trusted publisher and a catalogue-owned registration. The automatic bot can then create release-update PRs and merge eligible updates after the catalogue verifies the registered app, release, checksum, and permitted changes. The producer cannot approve itself, change its own publishing policy, or bypass required checks. Branding, compatibility, policy changes, and initial registrations still require the appropriate human review.
 
-Do not copy another app's publisher credentials or add yourself to the automatic-publishing registry as a shortcut to approval. Coordinate any automation setup with the openHop team. See the [publishing policy](publishing-policy.md) for the technical boundaries.
+Third-party plugins are not eligible for this automatic publishing or merging path. Do not copy official-plugin publisher credentials or add a third-party app to the automatic-publishing registry. See the [publishing policy](publishing-policy.md) for the technical boundaries.

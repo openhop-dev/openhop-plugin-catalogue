@@ -100,6 +100,26 @@
         "channels",
         "community"
       ]
+    },
+    {
+      "id": "rickelobe.influxdb",
+      "name": "InfluxDB Exporter",
+      "description": "Pushes Repeater metrics, per-packet events, logs and node/GPS snapshots to InfluxDB (v1, v2 or v3) for Grafana dashboards.",
+      "repository": "rkoberholtz/openhop-influxdb-plugin",
+      "distribution": "openhop-influxdb-plugin",
+      "category": "integration",
+      "logo": "https://cdn.jsdelivr.net/gh/selfhst/icons/png/influxdb.png",
+      "min_repeater_version": "1.1.4",
+      "homepage": "https://github.com/rkoberholtz/openhop-influxdb-plugin",
+      "tags": [
+        "influxdb",
+        "grafana",
+        "metrics"
+      ],
+      "version": "0.2.6",
+      "source_revision": "02526d182b791f92e6c7d0cf8302016ce4392640",
+      "wheel_url": "https://github.com/rkoberholtz/openhop-influxdb-plugin/releases/download/v0.2.6/openhop_influxdb_plugin-0.2.6-py3-none-any.whl",
+      "sha256": "ecbdd7179da9356bf9d3ccaf1b1d052990e1af3828dcf834bae0c4ea268f7672"
     }
   ]
 }

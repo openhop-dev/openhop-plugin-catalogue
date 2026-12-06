@@ -92,6 +92,8 @@ versions, URLs, or checksums.
 
 Third-party developers: [build a compatible plugin wheel](docs/plugin-wheel-development.md),
 then follow [Adding a third-party app](docs/third-party-apps.md).
+The shared [plugin testing guide and runnable acceptance profiles](docs/plugin-testing.md)
+explain how contributors and maintainers verify the same release bytes and behavior.
 Testing a wheel on your own openHop installation does not require a catalogue PR;
 catalogue inclusion requires a PR and openHop team review of the app.
 
