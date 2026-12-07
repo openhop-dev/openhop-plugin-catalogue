@@ -124,22 +124,23 @@
     {
       "id": "hoptics.scope",
       "name": "Hoptics Scope",
-      "description": "A command deck for your openHop Repeater: Doppler map, live traffic, companion chat with Message Detective, a weather and earthquake alerts desk you send from by hand, and Hoptics Network (your region's observers, read-only), with a guided setup for your own MQTT broker. Opens no network port.",
+      "description": "A command deck for your openHop Repeater that you arrange yourself, with a Meshtastic node alongside (on the Pi, your computer or its own Wi-Fi): Doppler map, live traffic, MeshCore and Meshtastic chat side by side with delivery status, a weather and earthquake alerts desk you send from by hand, and Hoptics Network (your region's observers, read-only), with a guided setup for your own MQTT broker. Opens no network port.",
       "repository": "Languskhan/hoptics-scope",
       "category": "webui",
-      "logo": "https://raw.githubusercontent.com/Languskhan/hoptics-scope/2f60ba0194a38c757551b67a8cf0db9c2481317a/frontend/reticle.svg",
+      "logo": "https://raw.githubusercontent.com/Languskhan/hoptics-scope/d819a9a392349046138ec0602946673bc7f76b66/frontend/reticle.svg",
       "distribution": "hoptics-scope",
-      "source_revision": "2f60ba0194a38c757551b67a8cf0db9c2481317a",
-      "version": "0.5.1",
-      "wheel_url": "https://github.com/Languskhan/hoptics-scope/releases/download/v0.5.1/hoptics_scope-0.5.1-py3-none-any.whl",
-      "sha256": "04ea6d75de2587f6e3e61ef3d03677993e8dd8f70dc3607b9bbb5bc31392f84b",
+      "source_revision": "d819a9a392349046138ec0602946673bc7f76b66",
+      "version": "0.6.0",
+      "wheel_url": "https://github.com/Languskhan/hoptics-scope/releases/download/v0.6.0/hoptics_scope-0.6.0-py3-none-any.whl",
+      "sha256": "a960c71e8bc13acf6c1b4a321956401b759609465e8b9531b76881698983b66b",
       "min_repeater_version": "1.1.5",
       "homepage": "https://languskhan.github.io/hoptics-mt/scope/",
       "tags": [
         "webui",
         "dashboard",
         "map",
-        "alerts"
+        "alerts",
+        "meshtastic"
       ]
     }
   ]
