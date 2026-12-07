@@ -120,6 +120,27 @@
       "source_revision": "02526d182b791f92e6c7d0cf8302016ce4392640",
       "wheel_url": "https://github.com/rkoberholtz/openhop-influxdb-plugin/releases/download/v0.2.6/openhop_influxdb_plugin-0.2.6-py3-none-any.whl",
       "sha256": "ecbdd7179da9356bf9d3ccaf1b1d052990e1af3828dcf834bae0c4ea268f7672"
+    },
+    {
+      "id": "hoptics.scope",
+      "name": "Hoptics Scope",
+      "description": "A command deck for your openHop Repeater: Doppler map, live traffic, companion chat with Message Detective, a weather and earthquake alerts desk you send from by hand, and Hoptics Network (your region's observers, read-only), with a guided setup for your own MQTT broker. Opens no network port.",
+      "repository": "Languskhan/hoptics-scope",
+      "category": "webui",
+      "logo": "https://raw.githubusercontent.com/Languskhan/hoptics-scope/2f60ba0194a38c757551b67a8cf0db9c2481317a/frontend/reticle.svg",
+      "distribution": "hoptics-scope",
+      "source_revision": "2f60ba0194a38c757551b67a8cf0db9c2481317a",
+      "version": "0.5.1",
+      "wheel_url": "https://github.com/Languskhan/hoptics-scope/releases/download/v0.5.1/hoptics_scope-0.5.1-py3-none-any.whl",
+      "sha256": "04ea6d75de2587f6e3e61ef3d03677993e8dd8f70dc3607b9bbb5bc31392f84b",
+      "min_repeater_version": "1.1.5",
+      "homepage": "https://languskhan.github.io/hoptics-mt/scope/",
+      "tags": [
+        "webui",
+        "dashboard",
+        "map",
+        "alerts"
+      ]
     }
   ]
 }
