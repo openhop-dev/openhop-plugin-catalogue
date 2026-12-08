@@ -559,6 +559,9 @@ def verify_wheel(raw, item):
     # Optional, explicitly registered UI assets are allowed for newer releases;
     # older approved versions need not contain them.
     allowed = required | registered_assets | {prefix + "WHEEL", prefix + "top_level.txt"}
+    if python_profile and c["plugin"] == "openhop.prometheus":
+        # Reviewed multi-radio collector; optional so older public wheels still pass.
+        allowed.add(c["package_config"]["package_root"] + "/collectors/radio.py")
     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
         infos = archive.infolist()
         names = [x.filename for x in infos]
