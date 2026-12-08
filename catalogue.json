@@ -120,6 +120,27 @@
       "source_revision": "02526d182b791f92e6c7d0cf8302016ce4392640",
       "wheel_url": "https://github.com/rkoberholtz/openhop-influxdb-plugin/releases/download/v0.2.6/openhop_influxdb_plugin-0.2.6-py3-none-any.whl",
       "sha256": "ecbdd7179da9356bf9d3ccaf1b1d052990e1af3828dcf834bae0c4ea268f7672"
+    },
+    {
+      "id": "oehoe",
+      "name": "oeHoe-OpenHop",
+      "description": "Multi-channel LoRa hardware as OpenHop radios: one TCP modem per channel. Works with the SenseCAP M1 and the Seeed WM1302. Noncommercial license.",
+      "repository": "HansvanMeer/oeHoe-OpenHop",
+      "distribution": "oehoe",
+      "category": "hardware",
+      "logo": "https://raw.githubusercontent.com/HansvanMeer/oeHoe-OpenHop/029357f0c3e777a10414c898e1ba487f04b39724/docs/assets/catalogue-card.svg",
+      "min_repeater_version": "1.1.5",
+      "homepage": "https://github.com/HansvanMeer/oeHoe-OpenHop",
+      "tags": [
+        "lora",
+        "meshcore",
+        "sx1302",
+        "hardware"
+      ],
+      "version": "0.17.2",
+      "source_revision": "029357f0c3e777a10414c898e1ba487f04b39724",
+      "wheel_url": "https://github.com/HansvanMeer/oeHoe-OpenHop/releases/download/v0.17.2/oehoe-0.17.2-py3-none-linux_aarch64.whl",
+      "sha256": "7fff2dc85246d857585a692d4f6d98bb175a16d7f05e8f94c28e29a8e47427b5"
     }
   ]
 }
