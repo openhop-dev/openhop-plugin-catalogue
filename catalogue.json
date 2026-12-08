@@ -56,10 +56,10 @@
         "metrics",
         "monitoring"
       ],
-      "version": "1.1.0",
-      "sha256": "75d29d7002f404a898b9ad5a1581e633aaa9bac628605b36ad3b50e158d0ca43",
-      "source_revision": "eb8a54a064827128887cf63ea7662311fdc90d21",
-      "wheel_url": "https://github.com/openhop-dev/openhop-prometheus-plugin/releases/download/v1.1.0/openhop_prometheus_plugin-1.1.0-py3-none-any.whl"
+      "version": "1.1.1",
+      "sha256": "477127eab939c68c06865747fe9026a5134d151d1b84e605b73b5583c77efa1d",
+      "source_revision": "05f63de9136a5c9089771c4d56bfefd858ac74b3",
+      "wheel_url": "https://github.com/openhop-dev/openhop-prometheus-plugin/releases/download/v1.1.1/openhop_prometheus_plugin-1.1.1-py3-none-any.whl"
     },
     {
       "id": "waev.companion",
