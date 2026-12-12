@@ -56,10 +56,10 @@
         "metrics",
         "monitoring"
       ],
-      "version": "1.1.0",
-      "sha256": "75d29d7002f404a898b9ad5a1581e633aaa9bac628605b36ad3b50e158d0ca43",
-      "source_revision": "eb8a54a064827128887cf63ea7662311fdc90d21",
-      "wheel_url": "https://github.com/openhop-dev/openhop-prometheus-plugin/releases/download/v1.1.0/openhop_prometheus_plugin-1.1.0-py3-none-any.whl"
+      "version": "1.1.1",
+      "sha256": "477127eab939c68c06865747fe9026a5134d151d1b84e605b73b5583c77efa1d",
+      "source_revision": "05f63de9136a5c9089771c4d56bfefd858ac74b3",
+      "wheel_url": "https://github.com/openhop-dev/openhop-prometheus-plugin/releases/download/v1.1.1/openhop_prometheus_plugin-1.1.1-py3-none-any.whl"
     },
     {
       "id": "waev.companion",
@@ -120,6 +120,28 @@
       "source_revision": "02526d182b791f92e6c7d0cf8302016ce4392640",
       "wheel_url": "https://github.com/rkoberholtz/openhop-influxdb-plugin/releases/download/v0.2.6/openhop_influxdb_plugin-0.2.6-py3-none-any.whl",
       "sha256": "ecbdd7179da9356bf9d3ccaf1b1d052990e1af3828dcf834bae0c4ea268f7672"
+    },
+    {
+      "id": "hoptics.scope",
+      "name": "Hoptics Scope",
+      "description": "A command deck for your openHop Repeater that you arrange yourself, with a Meshtastic node alongside (on the Pi, your computer or its own Wi-Fi): Doppler map, live traffic, MeshCore and Meshtastic chat side by side with delivery status, a weather and earthquake alerts desk you send from by hand, and Hoptics Network (your region's observers, read-only), with a guided setup for your own MQTT broker. Opens no network port.",
+      "repository": "Languskhan/hoptics-scope",
+      "category": "webui",
+      "logo": "https://raw.githubusercontent.com/Languskhan/hoptics-scope/ce2cc676e37a7a56fe45aaa0b0dda718092ea808/branding/hoptics-scope-banner.svg",
+      "distribution": "hoptics-scope",
+      "source_revision": "c1cde7bff33d007523d4216c878b09bad3c3c85a",
+      "version": "0.7.2",
+      "wheel_url": "https://github.com/Languskhan/hoptics-scope/releases/download/v0.7.2/hoptics_scope-0.7.2-py3-none-any.whl",
+      "sha256": "682737c3ac037edbb45b654160192fb2a31078b02946bfd91ad4d40aa1657bec",
+      "min_repeater_version": "1.1.5",
+      "homepage": "https://languskhan.github.io/hoptics-mt/scope/",
+      "tags": [
+        "webui",
+        "dashboard",
+        "map",
+        "alerts",
+        "meshtastic"
+      ]
     },
     {
       "id": "oehoe",

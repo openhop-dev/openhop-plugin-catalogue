@@ -437,13 +437,39 @@ class API:
                 "Content-Type": "application/json",
             },
         )
-        with (
-            deadline(),
-            urllib.request.build_opener(NoRedirect()).open(
-                request, timeout=15
-            ) as response,
-        ):
-            raw = bounded_read(response, MAX_JSON)
+        try:
+            with (
+                deadline(),
+                urllib.request.build_opener(NoRedirect()).open(
+                    request, timeout=15
+                ) as response,
+            ):
+                raw = bounded_read(response, MAX_JSON)
+        except urllib.error.HTTPError as exc:
+            # Fixed route labels and numeric IDs only: never log a URL/query,
+            # request body, headers, response body or arbitrary exception text.
+            parts = path.partition("?")[0].split("/")
+            route = "graphql" if parts == ["", "graphql"] else "other"
+            if len(parts) >= 5 and parts[1] == "repos" and parts[4] in {
+                "check-runs", "pulls", "git", "actions", "contents", "commits",
+                "releases", "collaborators",
+            }:
+                route = parts[4]
+            resource = "-"
+            if (
+                route in {"check-runs", "pulls"}
+                and len(parts) > 5
+                and re.fullmatch(r"[0-9]{1,20}", parts[5])
+            ):
+                resource = parts[5]
+            verb = method if method in {"GET", "POST", "PUT", "PATCH", "DELETE"} else "other"
+            status = exc.code if type(exc.code) is int and 100 <= exc.code <= 599 else 0
+            print(
+                f"GitHub API request failed: method={verb} route={route} "
+                f"resource={resource} status={status}.",
+                file=sys.stderr,
+            )
+            raise
         return strict_json(raw) if raw else None
 
     def pages(self, path, key=None):
@@ -559,6 +585,9 @@ def verify_wheel(raw, item):
     # Optional, explicitly registered UI assets are allowed for newer releases;
     # older approved versions need not contain them.
     allowed = required | registered_assets | {prefix + "WHEEL", prefix + "top_level.txt"}
+    if python_profile and c["plugin"] == "openhop.prometheus":
+        # Reviewed multi-radio collector; optional so older public wheels still pass.
+        allowed.add(c["package_config"]["package_root"] + "/collectors/radio.py")
     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
         infos = archive.infolist()
         names = [x.filename for x in infos]
@@ -944,7 +973,7 @@ def check_identity(check, target):
     )
 
 
-def create_pending(app, pr, main):
+def create_pending(app, pr, main, *, journal=None):
     require(
         SHA.fullmatch(pr["head"]["sha"]) and SHA.fullmatch(main),
         "invalid check revisions",
@@ -969,7 +998,12 @@ def create_pending(app, pr, main):
             },
         },
     )
-    target["check_id"] = created["id"]
+    check_id = created.get("id")
+    require(type(check_id) is int and check_id > 0, "invalid check ID")
+    target["check_id"] = check_id
+    # The caller owns this ID even if the very first readback fails.
+    if journal is not None:
+        journal.append(target)
     check_identity(app.repo(f"/check-runs/{target['check_id']}"), target)
     return target
 
@@ -1107,11 +1141,27 @@ def run(mode):
         prs = api.pages(f"/repos/{REPOSITORY}/pulls?state=open&base=main")
         require(len(prs) <= 50, "more than 50 open PRs; manual intervention required")
         targets = []
-        for row in prs:
-            pr = api.pr(row["number"])
-            # Include drafts: replace any old green with an in-progress/failure.
-            targets.append(create_pending(app, pr, main))
-        output("targets", targets)
+        try:
+            for row in prs:
+                pr = api.pr(row["number"])
+                # Include drafts: replace any old green with an in-progress/failure.
+                create_pending(app, pr, main, journal=targets)
+            output("targets", targets)
+        except Exception:
+            # Preparation can fail before targets reach the next job. Fail only
+            # checks whose IDs we received, rechecking their identity each time.
+            # API outages can prevent cleanup; never hide the original failure.
+            for target in targets:
+                try:
+                    complete_check(app, target, False)
+                except Exception as exc:  # noqa: BLE001 - Preserve the original failure and continue cleanup.
+                    number = target["number"] if type(target["number"]) is int else 0
+                    print(
+                        f"Prepare cleanup failed: pr={number} "
+                        f"check_id={target['check_id']} ({type(exc).__name__}).",
+                        file=sys.stderr,
+                    )
+            raise
         return
     targets = strict_json(os.environ.get("TARGETS", "[]"))
     require(isinstance(targets, list) and len(targets) <= 50, "invalid targets")
