@@ -10,10 +10,10 @@ from test_publishing_policy import fixtures, p
 assert p is not None
 
 
-def http_error():
+def http_error(status=403):
     return urllib.error.HTTPError(
         "https://api.github.com/private?token=untrusted-secret-marker",
-        403,
+        status,
         "untrusted-secret-marker",
         Message(),
         None,
@@ -37,7 +37,7 @@ class ReadAPI:
             raise self.fail_next_pr
         pr = copy.deepcopy(self.pull)
         pr["number"] = number
-        pr["head"]["sha"] = ("c" if number == 12 else "e") * 40
+        pr["head"]["sha"] = {12: "c", 13: "e", 14: "f"}[number] * 40
         return pr
 
 
@@ -46,14 +46,11 @@ class CheckAPI:
         self.checks = {}
         self.writes = []
         self.fail_first_read: BaseException | None = None
-        self.fail_next_post: BaseException | None = None
 
     def repo(self, path, method="GET", data: dict | None = None):
         if method == "POST":
             assert path == "/check-runs"
             assert data is not None
-            if self.checks and self.fail_next_post:
-                raise self.fail_next_post
             number = len(self.checks) + 1
             check = {
                 "id": number,
@@ -86,18 +83,55 @@ def configure_prepare(monkeypatch, tmp_path):
     return reader, app, output
 
 
-def test_first_readback_failure_does_not_orphan_created_check(monkeypatch, tmp_path):
-    _, app, output = configure_prepare(monkeypatch, tmp_path)
-    original = app.fail_first_read = http_error()
+@pytest.mark.parametrize("misses", [0, 1, 3, 4])
+def test_new_check_retries_only_404_gets_of_the_same_id(monkeypatch, tmp_path, misses):
+    _, app, _ = configure_prepare(monkeypatch, tmp_path)
+    repo = app.repo
+    reads, sleeps = [], []
 
+    def delayed(path, method="GET", data=None):
+        if method == "GET":
+            reads.append(path)
+            if len(reads) <= misses:
+                raise http_error(404)
+        return repo(path, method, data)
+
+    monkeypatch.setattr(app, "repo", delayed)
+    monkeypatch.setattr(p.time, "sleep", sleeps.append)
+    if misses == 4:
+        with pytest.raises(urllib.error.HTTPError) as raised:
+            p.create_pending(app, fixtures()[2], "d" * 40)
+        assert raised.value.code == 404
+    else:
+        assert p.create_pending(app, fixtures()[2], "d" * 40)["check_id"] == 1
+    assert reads == ["/check-runs/1"] * min(misses + 1, 4)
+    assert sleeps == [1, 2, 4][:misses]
+    assert [method for method, _, _ in app.writes] == ["POST"]
+
+
+@pytest.mark.parametrize("status", [401, 403, 429, 500])
+def test_new_check_does_not_retry_other_http_errors(monkeypatch, tmp_path, status):
+    _, app, _ = configure_prepare(monkeypatch, tmp_path)
+    original = app.fail_first_read = http_error(status)
+    monkeypatch.setattr(p.time, "sleep", lambda _: pytest.fail("unexpected retry"))
     with pytest.raises(urllib.error.HTTPError) as raised:
-        p.run("prepare")
-
+        p.create_pending(app, fixtures()[2], "d" * 40)
     assert raised.value is original
+
+
+def test_failed_first_readback_only_fails_its_own_check(monkeypatch, tmp_path, capsys):
+    _, app, output = configure_prepare(monkeypatch, tmp_path)
+    app.fail_first_read = http_error()
+    p.run("prepare")
+    targets = json.loads(output.read_text().removeprefix("targets="))
+    assert [(t["number"], t["check_id"]) for t in targets] == [(13, 2)]
     assert app.checks[1]["status"] == "completed"
     assert app.checks[1]["conclusion"] == "failure"
-    assert [method for method, _, _ in app.writes] == ["POST", "PATCH"]
-    assert not output.exists()
+    assert app.checks[2]["status"] == "in_progress"
+    assert [method for method, _, _ in app.writes] == ["POST", "PATCH", "POST"]
+    captured = capsys.readouterr()
+    assert "pr=12" in captured.err and "HTTPError" in captured.err
+    assert "untrusted-secret-marker" not in captured.out + captured.err
 
 
 @pytest.mark.parametrize("bad_id", [None, True, 0, -1, "untrusted-secret-marker"])
@@ -117,24 +151,52 @@ def test_unusable_created_check_id_is_rejected(monkeypatch, tmp_path, bad_id):
         p.create_pending(app, fixtures()[2], "d" * 40)
 
 
-@pytest.mark.parametrize("stage", ["next_pr", "next_post", "output"])
-def test_later_prepare_failure_fails_all_known_checks(monkeypatch, tmp_path, stage):
+@pytest.mark.parametrize("stage", ["pr", "post", "readback", "cleanup"])
+def test_prepare_isolates_middle_failure(monkeypatch, tmp_path, capsys, stage):
     reader, app, output = configure_prepare(monkeypatch, tmp_path)
-    original = http_error()
-    if stage == "next_pr":
-        reader.fail_next_pr = original
-    elif stage == "next_post":
-        app.fail_next_post = original
-    else:
-        def fail_output(*_):
-            raise original
-        monkeypatch.setattr(p, "output", fail_output)
+    monkeypatch.setattr(reader, "pages", lambda _: [{"number": n} for n in (12, 13, 14)])
+    monkeypatch.setattr(p.time, "sleep", lambda _: None)
+    if stage == "pr":
+        reader.fail_next_pr = http_error()
+    repo = app.repo
+    misses = 0
 
+    def fail_middle(path, method="GET", data=None):
+        nonlocal misses
+        if method == "POST" and stage == "post" and data and data["external_id"].endswith(":13"):
+            raise http_error()
+        if method == "GET" and path == "/check-runs/2" and stage in ("readback", "cleanup"):
+            if misses < 4 or stage == "cleanup":
+                misses += 1
+                raise http_error(404)
+        return repo(path, method, data)
+
+    monkeypatch.setattr(app, "repo", fail_middle)
+    p.run("prepare")
+    targets = json.loads(output.read_text().removeprefix("targets="))
+    assert [t["number"] for t in targets] == [12, 14]
+    assert all(app.checks[t["check_id"]]["status"] == "in_progress" for t in targets)
+    patches = [(i, d["conclusion"]) for m, i, d in app.writes if m == "PATCH"]
+    assert patches == ([(2, "failure")] if stage == "readback" else [])
+    if stage == "cleanup":
+        assert app.checks[2]["status"] == "in_progress"
+    captured = capsys.readouterr()
+    assert "pr=13" in captured.err
+    assert "untrusted-secret-marker" not in captured.out + captured.err
+
+
+def test_output_failure_still_fails_all_prepared_checks(monkeypatch, tmp_path):
+    _, app, output = configure_prepare(monkeypatch, tmp_path)
+    original = http_error()
+
+    def fail_output(*_):
+        raise original
+
+    monkeypatch.setattr(p, "output", fail_output)
     with pytest.raises(urllib.error.HTTPError) as raised:
         p.run("prepare")
-
     assert raised.value is original
-    assert len(app.checks) == (2 if stage == "output" else 1)
+    assert len(app.checks) == 2
     assert all(c["status"] == "completed" and c["conclusion"] == "failure"
                for c in app.checks.values())
     assert all(data["conclusion"] == "failure"
@@ -174,7 +236,7 @@ def test_prepare_cleanup_never_modifies_a_wrong_identity(
     monkeypatch.setattr(app, "repo", wrong)
     with pytest.raises(p.PolicyError):
         p.run("prepare")
-    assert [m for m, _, _ in app.writes] == ["POST"]
+    assert [m for m, _, _ in app.writes] == ["POST", "POST"]
     assert not output.exists()
     captured = capsys.readouterr()
     assert "Prepare cleanup failed: pr=12 check_id=1 (PolicyError)" in captured.err
@@ -226,19 +288,18 @@ def test_unknown_post_outcome_is_not_retried_or_guessed(monkeypatch, tmp_path):
         return result
 
     monkeypatch.setattr(app, "repo", lost_response)
-    with pytest.raises(urllib.error.HTTPError) as raised:
-        p.run("prepare")
-    assert raised.value is original
-    assert [m for m, _, _ in app.writes] == ["POST", "POST", "PATCH"]
-    assert app.checks[1]["conclusion"] == "failure"
-    assert app.checks[2]["status"] == "in_progress"
-    assert not output.exists()
+    p.run("prepare")
+    targets = json.loads(output.read_text().removeprefix("targets="))
+    assert [(t["number"], t["check_id"]) for t in targets] == [(12, 1)]
+    assert [m for m, _, _ in app.writes] == ["POST", "POST"]
+    assert app.checks[1]["status"] == app.checks[2]["status"] == "in_progress"
 
 
 def test_cli_preserves_failure_and_does_not_echo_exception_payload(
     monkeypatch, tmp_path, capsys
 ):
-    _, app, _ = configure_prepare(monkeypatch, tmp_path)
+    reader, app, _ = configure_prepare(monkeypatch, tmp_path)
+    monkeypatch.setattr(reader, "pages", lambda _: [{"number": 12}])
     app.fail_first_read = http_error()
     monkeypatch.setattr(p.sys, "argv", ["publishing_policy.py", "prepare"])
     assert p.main() == 1

@@ -185,6 +185,28 @@ trusted policy and current API data; a receipt for one app cannot authorize anot
   otherwise it enables native squash auto-merge. It never bypasses protection or
   falls back to a merge after an arbitrary API error. All writes are read back.
 
+### Per-PR failure handling
+
+Preparation records the ID of each new check before reading it back. Only a 404
+on that initial GET is retried, after waits of 1, 2 and 4 seconds, always for the
+same ID. A failed PR fetch, check creation or readback excludes only that PR from
+verification. Cleanup tries to fail only its known, identity-checked check; it
+never guesses an ID or replays a POST. If GitHub cannot confirm a write or accept
+cleanup, a previous result or a pending check may remain until reconciliation.
+
+A failed check publication or revocation does not discard confirmed results for
+other PRs. A success that cannot be confirmed triggers a best-effort revocation,
+never a certified handoff. Only certified results that pass the live recheck reach
+the merge job. That job attempts each eligible PR independently, then reports any
+errors without retrying failed merges. Each attempt still requires current `main`.
+
+Look for Actions warnings with the stage, PR and check ID (0 means unknown).
+Inspect the latest App check on the affected head, not just the workflow result.
+If necessary, run **Publishing policy** on `main` again. Shared failures such as
+an invalid execution context or failed PR enumeration still stop the run. If the
+prepared batch cannot be handed off, cleanup covers every prepared check. If all
+preparations or all publications fail, the job fails rather than reporting success.
+
 Finalization writes each check result once, then reads that exact check immediately
 and, on a state mismatch, after waits of 1, 2 and 4 seconds. Every read must retain
 the expected policy App, check name, head SHA and external ID. Identity and API

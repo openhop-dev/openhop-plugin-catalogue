@@ -1004,8 +1004,19 @@ def create_pending(app, pr, main, *, journal=None):
     # The caller owns this ID even if the very first readback fails.
     if journal is not None:
         journal.append(target)
-    check_identity(app.repo(f"/check-runs/{target['check_id']}"), target)
-    return target
+    # A newly issued ID may briefly return 404. Never replay the POST or
+    # retry an identity mismatch, permission failure, or arbitrary API error.
+    for attempt, delay in enumerate(CHECK_READBACK_DELAYS, start=1):
+        if delay:
+            time.sleep(delay)
+        try:
+            check = app.repo(f"/check-runs/{check_id}")
+        except urllib.error.HTTPError as exc:
+            if exc.code != 404 or attempt == len(CHECK_READBACK_DELAYS):
+                raise
+            continue
+        check_identity(check, target)
+        return target
 
 
 def complete_check(app, target, allowed):
@@ -1133,6 +1144,86 @@ def output(name, value):
         handle.write(name + "=" + serialized + "\n")
 
 
+def warn_target(stage, target, exc):
+    # Never echo API bodies, PR text, or exception messages into Actions logs.
+    number = target.get("number") if isinstance(target, dict) else None
+    check_id = target.get("check_id") if isinstance(target, dict) else None
+    print(
+        f"::warning::{stage} failed: pr={number if type(number) is int else 0} "
+        f"check_id={check_id if type(check_id) is int else 0} ({type(exc).__name__}).",
+        file=sys.stderr,
+    )
+
+
+def fail_check(app, target, stage):
+    # Only touch a known ID, after complete_check revalidates its identity.
+    try:
+        complete_check(app, target, False)
+    except Exception as exc:
+        warn_target(stage, target, exc)
+
+
+def prepare_checks(api, app, main, prs):
+    targets = []
+    first_error = None
+    for row in prs:
+        # Own the ID before its first GET, but only hand off confirmed checks.
+        journal = []
+        try:
+            pr = api.pr(row["number"])
+            require(pr["number"] == row["number"], "incorrect PR number")
+            targets.append(create_pending(app, pr, main, journal=journal))
+        except Exception as exc:
+            first_error = first_error or exc
+            warn_target("Prepare", journal[0] if journal else row, exc)
+            for target in journal:
+                fail_check(app, target, "Prepare cleanup")
+    if first_error and not targets:
+        raise first_error
+    try:
+        output("targets", targets)
+    except Exception:
+        # A broken shared handoff strands every prepared check, not just one PR.
+        for target in targets:
+            fail_check(app, target, "Prepare cleanup")
+        raise
+
+
+def finalize_check(api, app, target, receipt):
+    """Publish one decision; return only a confirmed, still-current certification."""
+    number = target["number"]
+    if receipt is None:
+        print(f"PR #{int(number)}: denied (no verification receipt)")
+        complete_check(app, target, False)
+        return None
+    try:
+        trusted_context(api)
+        require(
+            receipt["head"] == target["head"] and receipt["base"] == target["base"],
+            "prepared refs changed",
+        )
+        evaluate(api, number, receipt=receipt)
+    except Exception as exc:
+        print(f"PR #{int(number)}: denied ({type(exc).__name__})")
+        complete_check(app, target, False)
+        return None
+    try:
+        complete_check(app, target, True)
+    except Exception:
+        # A success PATCH may have landed even if its confirmation failed.
+        # Revoke only this check; never replay the success or emit its receipt.
+        fail_check(app, target, "Finalize revocation")
+        raise
+    try:
+        trusted_context(api)
+        evaluate(api, number, receipt=receipt)
+    except Exception as exc:
+        warn_target("Post-publication recheck", target, exc)
+        complete_check(app, target, False)
+        return None
+    return receipt if receipt["certified"] else None
+
+
 def run(mode):
     api = API()
     main = trusted_context(api)
@@ -1140,28 +1231,7 @@ def run(mode):
         app = API(os.environ.get("POLICY_TOKEN", ""))
         prs = api.pages(f"/repos/{REPOSITORY}/pulls?state=open&base=main")
         require(len(prs) <= 50, "more than 50 open PRs; manual intervention required")
-        targets = []
-        try:
-            for row in prs:
-                pr = api.pr(row["number"])
-                # Include drafts: replace any old green with an in-progress/failure.
-                create_pending(app, pr, main, journal=targets)
-            output("targets", targets)
-        except Exception:
-            # Preparation can fail before targets reach the next job. Fail only
-            # checks whose IDs we received, rechecking their identity each time.
-            # API outages can prevent cleanup; never hide the original failure.
-            for target in targets:
-                try:
-                    complete_check(app, target, False)
-                except Exception as exc:  # noqa: BLE001 - Preserve the original failure and continue cleanup.
-                    number = target["number"] if type(target["number"]) is int else 0
-                    print(
-                        f"Prepare cleanup failed: pr={number} "
-                        f"check_id={target['check_id']} ({type(exc).__name__}).",
-                        file=sys.stderr,
-                    )
-            raise
+        prepare_checks(api, app, main, prs)
         return
     targets = strict_json(os.environ.get("TARGETS", "[]"))
     require(isinstance(targets, list) and len(targets) <= 50, "invalid targets")
@@ -1187,37 +1257,32 @@ def run(mode):
     if mode == "finalize":
         app = API(os.environ.get("POLICY_TOKEN", ""))
         successful = []
+        failures = []
         for target in targets:
-            allowed = False
             try:
-                trusted_context(api)
-                receipt = by_number[target["number"]]
-                require(
-                    receipt["head"] == target["head"]
-                    and receipt["base"] == target["base"],
-                    "prepared refs changed",
-                )
-                evaluate(api, target["number"], receipt=receipt)
-                allowed = True
-            except Exception as exc:
-                print(f"PR #{int(target['number'])}: denied ({type(exc).__name__})")
-            complete_check(app, target, allowed)
-            # Post-write fresh read; revoke if API/ref/review changes are observed.
-            if allowed:
-                try:
-                    trusted_context(api)
-                    evaluate(api, target["number"], receipt=receipt)
-                except Exception:
-                    complete_check(app, target, False)
-                    continue
-                if receipt["certified"]:
+                receipt = finalize_check(api, app, target, by_number.get(target["number"]))
+                if receipt is not None:
                     successful.append(receipt)
+            except Exception as exc:
+                warn_target("Finalize", target, exc)
+                failures.append(exc)
+        if failures and len(failures) == len(targets):
+            raise failures[0]
         output("certified", successful)
         return
     require(mode == "auto", "unknown policy command")
+    first_error = None
     for target in targets:
-        if target["number"] in by_number:
+        if target["number"] not in by_number:
+            continue
+        try:
             enable_auto(api, by_number[target["number"]], target)
+        except Exception as exc:
+            warn_target("Auto-merge", target, exc)
+            first_error = first_error or exc
+    # No downstream handoff: report failure after every candidate had its turn.
+    if first_error:
+        raise first_error
 
 
 def main():
