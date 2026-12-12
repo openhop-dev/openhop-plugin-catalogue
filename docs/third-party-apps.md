@@ -2,9 +2,14 @@
 
 The openHop plugin catalogue is a curated directory of reviewed plugin releases. Third-party developers are welcome to submit apps, but publishing a wheel or passing automated checks does not by itself make an app an approved openHop plugin.
 
-**A pull request (PR) is required to add an app to the catalogue. The openHop team must review the app before approving it for inclusion.**
+**New listings and updates must meet the [Plugin Catalogue Policy](https://docs.openhop.dev/projects/openhop-repeater/plugin-catalogue-policy/).**
+Check eligibility before preparing a release. We do not accept
+[mesh bots](https://docs.openhop.dev/projects/openhop-repeater/plugin-catalogue-policy/#no-mesh-bots),
+even if the bot feature is optional or rate limited.
 
-**The automatic publishing bot is reserved for official plugins developed and maintained by the openHop team. All third-party plugins require manual maintainer review, approval, and merging—both for their initial listing and for every release update.**
+**Every third-party listing and update needs a pull request (PR) and manual
+maintainer review, approval and merge.** The GitHub publishing bot is reserved
+for official plugins developed and maintained by the openHop team.
 
 ## Test your app first — no catalogue PR required
 
@@ -43,9 +48,14 @@ Do not replace the bytes of an approved release asset or delete releases still r
 4. Run the [local validation commands](../README.md#local-validation) from the catalogue checkout.
 5. Open a PR against `main`. A draft PR is appropriate while preparing the submission; mark it ready when you want the completed app considered for approval.
 
-Include in the PR description:
+Complete the [submission checklist](../.github/pull_request_template.md) for
+new listings and updates. Include in the PR description:
 
-- What the app does and who maintains it.
+- What the app does, who benefits and who maintains it.
+- Whether the app can send traffic onto the mesh, including through another
+  service or an optional feature. If not, say so. Otherwise, include the
+  [required traffic details](https://docs.openhop.dev/projects/openhop-repeater/plugin-catalogue-policy/#before-you-submit)
+  and results of the [mesh transmission checks](plugin-testing.md#mesh-transmissions).
 - Source repository and exact build-source commit.
 - Public release and direct wheel download links.
 - Proposed version and published-wheel SHA-256.

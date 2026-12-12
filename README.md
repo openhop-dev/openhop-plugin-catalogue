@@ -2,6 +2,14 @@
 
 A small, curated, metadata-only catalogue of approved openHop Repeater plugin releases.
 
+> [!IMPORTANT]
+> **The openHop plugin catalogue does not accept mesh bots.**
+>
+> We welcome tools that help people use the mesh and keep it running. Plugins
+> that transmit must protect shared airtime against spam and unnecessary flooding.
+> Read the [Plugin Catalogue Policy](https://docs.openhop.dev/projects/openhop-repeater/plugin-catalogue-policy/)
+> before submitting a new listing or update.
+
 This repository records:
 
 - which plugins are available;

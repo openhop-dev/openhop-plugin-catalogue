@@ -13,6 +13,11 @@ publishing, approves a release, or replaces a maintainer review.
 
 ## What we expect from a submission
 
+Check the [Plugin Catalogue Policy](https://docs.openhop.dev/projects/openhop-repeater/plugin-catalogue-policy/)
+before testing a new listing or update. Passing traffic tests does not make a
+mesh bot eligible. If the plugin can transmit, include the results of the
+[mesh transmission checks](#mesh-transmissions) below.
+
 Follow [Adding a third-party app](third-party-apps.md) for the submission and
 [Building plugin wheels](plugin-wheel-development.md) for the host contract.
 Provide the exact source revision, versioned public wheel URL, downloaded-byte
@@ -109,6 +114,25 @@ failure from inherited behavior or an adapter that needs updating. Release
 worker gates and join processes/threads in `finally`, even when a test's setup
 assertion fails. Avoid asserting an incidental exact partial-queue count when
 safer admission can correctly block earlier.
+
+#### Mesh transmissions
+
+If the plugin never transmits on the mesh, say so and skip this section.
+Otherwise, test each send path, including optional features and bridges, with
+a simulated radio or companion in the isolated environment. Record each packet
+handed off for transmission and compare the counts with the
+[declared limits](https://docs.openhop.dev/projects/openhop-repeater/plugin-catalogue-policy/#before-you-submit).
+
+| Test | Expected result |
+| --- | --- |
+| Start with fresh settings, then trigger a permitted send. | Unsolicited announcements are off by default. The outgoing packet uses the selected destination and scope. |
+| Trigger simultaneous sends across users or channels and sustain the load for a full rate-limit window. | Packet counts stay within both per-action and plugin-wide limits, including multipart sends and retries. |
+| Replay a duplicate event. For bridges, feed the output back into the input. | No duplicate broadcast or forwarding loop. |
+| Interrupt delivery, then test reconnect and restart with queued work. | Retries back off, the queue stays bounded and stale work is discarded without a burst on recovery. |
+| Disable transmission with a send queued, then release the queue and trigger another send. | After disable completes, neither the queued send nor the new one reaches the radio. |
+
+Report the configured limits, time window, observed counts and what you simulated.
+These are plugin acceptance checks, not tests run by catalogue CI.
 
 ## Runnable InfluxDB Exporter acceptance profile
 
