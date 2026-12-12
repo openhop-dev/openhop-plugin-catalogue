@@ -120,6 +120,29 @@
       "source_revision": "02526d182b791f92e6c7d0cf8302016ce4392640",
       "wheel_url": "https://github.com/rkoberholtz/openhop-influxdb-plugin/releases/download/v0.2.6/openhop_influxdb_plugin-0.2.6-py3-none-any.whl",
       "sha256": "ecbdd7179da9356bf9d3ccaf1b1d052990e1af3828dcf834bae0c4ea268f7672"
+    },
+    {
+      "id": "openhop.openbot",
+      "name": "OpenBot",
+      "description": "Standalone MeshCore command bot: !path, !seen, !wx and your own commands, scoped by channel and region, with optional CoreScope map links and !mpath.",
+      "repository": "zfouts/openhop-openbot-plugin",
+      "category": "automation",
+      "logo": "https://raw.githubusercontent.com/zfouts/openhop-openbot-plugin/256d82b3c2d40ba239e5cad9aa36fe2f4308147a/assets/icon.png",
+      "distribution": "openhop-openbot-plugin",
+      "source_revision": "256d82b3c2d40ba239e5cad9aa36fe2f4308147a",
+      "version": "2.0.0",
+      "wheel_url": "https://github.com/zfouts/openhop-openbot-plugin/releases/download/v2.0.0/openhop_openbot_plugin-2.0.0-py3-none-any.whl",
+      "sha256": "31d6ff352d7b4063cac57e59374fa03065d6c41f38a0b37db60a693ed8e9bc81",
+      "min_repeater_version": "1.1.4",
+      "homepage": "https://github.com/zfouts/openhop-openbot-plugin",
+      "tags": [
+        "bot",
+        "commands",
+        "path",
+        "weather",
+        "meshcore",
+        "companion"
+      ]
     }
   ]
 }
