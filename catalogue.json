@@ -120,6 +120,49 @@
       "source_revision": "02526d182b791f92e6c7d0cf8302016ce4392640",
       "wheel_url": "https://github.com/rkoberholtz/openhop-influxdb-plugin/releases/download/v0.2.6/openhop_influxdb_plugin-0.2.6-py3-none-any.whl",
       "sha256": "ecbdd7179da9356bf9d3ccaf1b1d052990e1af3828dcf834bae0c4ea268f7672"
+    },
+    {
+      "id": "hoptics.scope",
+      "name": "Hoptics Scope",
+      "description": "A command deck for your openHop Repeater that you arrange yourself, with a Meshtastic node alongside (on the Pi, your computer or its own Wi-Fi): Doppler map, live traffic, MeshCore and Meshtastic chat side by side with delivery status, a weather and earthquake alerts desk you send from by hand, and Hoptics Network (your region's observers, read-only), with a guided setup for your own MQTT broker. Opens no network port.",
+      "repository": "Languskhan/hoptics-scope",
+      "category": "webui",
+      "logo": "https://raw.githubusercontent.com/Languskhan/hoptics-scope/ce2cc676e37a7a56fe45aaa0b0dda718092ea808/branding/hoptics-scope-banner.svg",
+      "distribution": "hoptics-scope",
+      "source_revision": "c1cde7bff33d007523d4216c878b09bad3c3c85a",
+      "version": "0.7.2",
+      "wheel_url": "https://github.com/Languskhan/hoptics-scope/releases/download/v0.7.2/hoptics_scope-0.7.2-py3-none-any.whl",
+      "sha256": "682737c3ac037edbb45b654160192fb2a31078b02946bfd91ad4d40aa1657bec",
+      "min_repeater_version": "1.1.5",
+      "homepage": "https://languskhan.github.io/hoptics-mt/scope/",
+      "tags": [
+        "webui",
+        "dashboard",
+        "map",
+        "alerts",
+        "meshtastic"
+      ]
+    },
+    {
+      "id": "oehoe",
+      "name": "oeHoe-OpenHop",
+      "description": "Multi-channel LoRa hardware as OpenHop radios: one TCP modem per channel. Works with the SenseCAP M1 and the Seeed WM1302. Noncommercial license.",
+      "repository": "HansvanMeer/oeHoe-OpenHop",
+      "distribution": "oehoe",
+      "category": "hardware",
+      "logo": "https://raw.githubusercontent.com/HansvanMeer/oeHoe-OpenHop/029357f0c3e777a10414c898e1ba487f04b39724/docs/assets/catalogue-card.svg",
+      "min_repeater_version": "1.1.5",
+      "homepage": "https://github.com/HansvanMeer/oeHoe-OpenHop",
+      "tags": [
+        "lora",
+        "meshcore",
+        "sx1302",
+        "hardware"
+      ],
+      "version": "0.17.3",
+      "source_revision": "eea6e134f1d25d3e5127a7110111622f39b007e0",
+      "wheel_url": "https://github.com/HansvanMeer/oeHoe-OpenHop/releases/download/v0.17.3/oehoe-0.17.3-py3-none-linux_aarch64.whl",
+      "sha256": "d68e14d46c778e0492c52261bd9a948a0c38d91eb3d8adf79373e3ba39bb7c87"
     }
   ]
 }
