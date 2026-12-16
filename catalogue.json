@@ -171,7 +171,7 @@
       "repository": "recrof/openhop-gdfu-plugin",
       "distribution": "openhop-gdfu-plugin",
       "category": "hardware",
-      "logo": "https://raw.githubusercontent.com/recrof/openhop-gdfu-plugin/77ddb3689e618d243ee45ca947a0cf64bbed206a/docs/images/catalogue-card.jpg",
+      "logo": "https://raw.githubusercontent.com/recrof/openhop-gdfu-plugin/ab5cba4e20814cf3e80fad51ca25b850d88cde18/docs/images/catalogue-card.png",
       "homepage": "https://github.com/recrof/openhop-gdfu-plugin",
       "tags": [
         "gdfu",
