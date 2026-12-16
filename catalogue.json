@@ -163,6 +163,27 @@
       "source_revision": "eea6e134f1d25d3e5127a7110111622f39b007e0",
       "wheel_url": "https://github.com/HansvanMeer/oeHoe-OpenHop/releases/download/v0.17.3/oehoe-0.17.3-py3-none-linux_aarch64.whl",
       "sha256": "d68e14d46c778e0492c52261bd9a948a0c38d91eb3d8adf79373e3ba39bb7c87"
+    },
+    {
+      "id": "gdfu.updater",
+      "name": "GDFU Updater",
+      "description": "Flash nRF52 nodes running the GDFU bootloader over the air (GFSK), using the repeater's own SX1262. Repeating pauses only while GDFU mode is on; the radio is returned automatically.",
+      "repository": "recrof/openhop-gdfu-plugin",
+      "distribution": "openhop-gdfu-plugin",
+      "category": "hardware",
+      "logo": "https://raw.githubusercontent.com/recrof/openhop-gdfu-plugin/77ddb3689e618d243ee45ca947a0cf64bbed206a/docs/images/catalogue-card.jpg",
+      "homepage": "https://github.com/recrof/openhop-gdfu-plugin",
+      "tags": [
+        "gdfu",
+        "firmware",
+        "nrf52",
+        "sx1262",
+        "ota"
+      ],
+      "version": "0.1.4",
+      "source_revision": "686fce906f33fabe079c059f1b7f3500ff1979f3",
+      "wheel_url": "https://github.com/recrof/openhop-gdfu-plugin/releases/download/v0.1.4/openhop_gdfu_plugin-0.1.4-py3-none-any.whl",
+      "sha256": "b8e9e3d59452d3363a2d7d89be70db2eb39ce43dd340c7b0d28d437575e732b5"
     }
   ]
 }
