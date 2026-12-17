@@ -159,10 +159,10 @@
         "sx1302",
         "hardware"
       ],
-      "version": "0.17.3",
-      "source_revision": "eea6e134f1d25d3e5127a7110111622f39b007e0",
-      "wheel_url": "https://github.com/HansvanMeer/oeHoe-OpenHop/releases/download/v0.17.3/oehoe-0.17.3-py3-none-linux_aarch64.whl",
-      "sha256": "d68e14d46c778e0492c52261bd9a948a0c38d91eb3d8adf79373e3ba39bb7c87"
+      "version": "0.17.4",
+      "source_revision": "420eed3e575dc3e988d7b9bf4cbe7b8a3f7b5f12",
+      "wheel_url": "https://github.com/HansvanMeer/oeHoe-OpenHop/releases/download/v0.17.4/oehoe-0.17.4-py3-none-linux_aarch64.whl",
+      "sha256": "f2658e33b49f2df4a7ceddc18cc5330a92f442293d35826774b6bc56ce97a27a"
     }
   ]
 }
