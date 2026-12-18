@@ -24,10 +24,10 @@
     {
       "id": "waev.outpost",
       "name": "waev:outpost",
-      "description": "waev:outpost, the openHop Repeater console, served by the repeater as an application UI plugin. Its Black Box process can keep a read-only HTTP door for guests on a port the owner chooses (8010 unless changed); it is off until the owner turns it on.",
+      "description": "Watch live MeshCore traffic, map packet paths and compare airtime. Enable Black Box for faster charts spanning days or weeks. Read-only HTTP guest access is off by default (port 8010 unless changed).",
       "repository": "Treehouse-00/waev-outpost-plugin",
       "category": "webui",
-      "logo": "https://bucket.openhop.dev/repository-open-graph-template-outpost.jpg",
+      "logo": "https://raw.githubusercontent.com/Treehouse-00/waev-outpost-plugin/main/docs/images/waev-outpost-card.jpg",
       "distribution": "waev-outpost-plugin",
       "source_revision": "4ed42fba1236e3127ea9495ca0331a5de51c3527",
       "version": "1.0.0",
@@ -38,7 +38,10 @@
       "tags": [
         "webui",
         "dashboard",
-        "console"
+        "meshcore",
+        "monitoring",
+        "map",
+        "analytics"
       ]
     },
     {
@@ -159,10 +162,10 @@
         "sx1302",
         "hardware"
       ],
-      "version": "0.17.3",
-      "source_revision": "eea6e134f1d25d3e5127a7110111622f39b007e0",
-      "wheel_url": "https://github.com/HansvanMeer/oeHoe-OpenHop/releases/download/v0.17.3/oehoe-0.17.3-py3-none-linux_aarch64.whl",
-      "sha256": "d68e14d46c778e0492c52261bd9a948a0c38d91eb3d8adf79373e3ba39bb7c87"
+      "version": "0.17.5",
+      "source_revision": "3bf69f90da8cb0726f1bdd67aeb45c2a8f475d3c",
+      "wheel_url": "https://github.com/HansvanMeer/oeHoe-OpenHop/releases/download/v0.17.5/oehoe-0.17.5-py3-none-linux_aarch64.whl",
+      "sha256": "33554d5507d209e22fe094e25d1a19eceeb16d5f3e3f1eecc180887e6edf93e4"
     }
   ]
 }
