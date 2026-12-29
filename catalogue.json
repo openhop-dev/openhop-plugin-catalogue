@@ -72,10 +72,10 @@
       "category": "webui",
       "logo": "https://raw.githubusercontent.com/Treehouse-00/waev-companion/8097a31ec3d85ff543fc899caca2618e654d164f/docs/images/waev-companion-card.jpg",
       "distribution": "waev-companion",
-      "source_revision": "ccd1e2eda777d4b45184df84bd65d0b3dc90a6c9",
-      "version": "1.0.13373",
-      "wheel_url": "https://github.com/Treehouse-00/waev-companion/releases/download/v1.0.13373/waev_companion-1.0.13373-py3-none-any.whl",
-      "sha256": "36a8e208eec21b9890ddb9f0d0fb445069f00d405e04f5a32ba187b5040d5f06",
+      "source_revision": "879ca5e4ac4dd85a154a63ebc9d55991bfb6405f",
+      "version": "1.0.13635",
+      "wheel_url": "https://github.com/Treehouse-00/waev-companion/releases/download/v1.0.13635/waev_companion-1.0.13635-py3-none-any.whl",
+      "sha256": "9a027ef9f3bf6cac673acd607b818223ee9be1515dfd87632aba8dde44d73784",
       "min_repeater_version": "1.1.2",
       "homepage": "https://github.com/Treehouse-00/waev-companion",
       "tags": [
@@ -132,10 +132,10 @@
       "category": "webui",
       "logo": "https://raw.githubusercontent.com/Languskhan/hoptics-scope/ce2cc676e37a7a56fe45aaa0b0dda718092ea808/branding/hoptics-scope-banner.svg",
       "distribution": "hoptics-scope",
-      "source_revision": "5662c763ea8c8072c07aab8dc49086cc63d8e678",
-      "version": "0.8.8",
-      "wheel_url": "https://github.com/Languskhan/hoptics-scope/releases/download/v0.8.8/hoptics_scope-0.8.8-py3-none-any.whl",
-      "sha256": "aed1177c7a1ccf9faf83edd45c495aa9804b45b02cdf3af1f1c8cf1df021cc49",
+      "source_revision": "004ff30a04ae8d03ebf45c123066f4dbc3062cf2",
+      "version": "0.8.11",
+      "wheel_url": "https://github.com/Languskhan/hoptics-scope/releases/download/v0.8.11/hoptics_scope-0.8.11-py3-none-any.whl",
+      "sha256": "2ac21b9010a2025852449c4aad56dbc9193caed83157cfc57f9b7f1dc5b6fc4f",
       "min_repeater_version": "1.1.5",
       "homepage": "https://languskhan.github.io/hoptics-mt/scope/",
       "tags": [
@@ -148,8 +148,8 @@
     },
     {
       "id": "oehoe",
-      "name": "oeHoe-OpenHop",
-      "description": "Multi-channel LoRa hardware as OpenHop radios: one TCP modem per channel. Works with the SenseCAP M1 and the Seeed WM1302. Noncommercial license.",
+      "name": "oeHoe",
+      "description": "Multi-channel LoRa hardware as OpenHop radios: one TCP modem per channel. Works with the SenseCAP M1, the Seeed WM1302 and the oeHoe stack. Noncommercial license.",
       "repository": "HansvanMeer/oeHoe-OpenHop",
       "distribution": "oehoe",
       "category": "hardware",
@@ -162,10 +162,10 @@
         "sx1302",
         "hardware"
       ],
-      "version": "0.17.5",
-      "source_revision": "3bf69f90da8cb0726f1bdd67aeb45c2a8f475d3c",
-      "wheel_url": "https://github.com/HansvanMeer/oeHoe-OpenHop/releases/download/v0.17.5/oehoe-0.17.5-py3-none-linux_aarch64.whl",
-      "sha256": "33554d5507d209e22fe094e25d1a19eceeb16d5f3e3f1eecc180887e6edf93e4"
+      "version": "0.18.1",
+      "source_revision": "cee5cf72bd7f0fc8e10f03cf25ccfd518b5b67f7",
+      "wheel_url": "https://github.com/HansvanMeer/oeHoe-OpenHop/releases/download/v0.18.1/oehoe-0.18.1-py3-none-linux_aarch64.whl",
+      "sha256": "3c821739250a1cc18d988fdf44855350b54eb37ab0865a86f32bf399095816ed"
     }
   ]
 }
